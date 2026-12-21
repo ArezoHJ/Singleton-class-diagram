@@ -9,6 +9,24 @@ Det här projektet visar hur designmönstret **Singleton** kan implementeras i J
 - Metoden `getInstance()` returnerar alltid samma instans.
 - `SingletonPatternDemo` hämtar instansen två gånger, anropar `showMessage()` och jämför referenserna. Utskriften `Samma instans: true` visar att båda variablerna pekar på samma objekt.
 
+## Klassdiagram
+
+```mermaid
+classDiagram
+    class SingleObject {
+        - SingleObject()
+        - SingleObject instance$
+        + getInstance() SingleObject$
+        + showMessage() void
+    }
+
+    class SingletonPatternDemo {
+        + main(String[] args) void
+    }
+
+    SingletonPatternDemo ..> SingleObject : hämtar instansen
+```
+
 ## Projektstruktur
 
 ```text
